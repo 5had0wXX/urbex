@@ -3,36 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Property Categories Explorer</title>
-  <!-- Bootstrap CSS -->
+  <title>Automated P3 Prospecting System (Connecticut)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Custom Styles -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="container mt-4">
-    <h1 class="text-center mb-4">Property Categories Explorer</h1>
-
-    <!-- Dropdown Menu -->
-    <div class="mb-3">
-      <label for="categorySelect" class="form-label">Select Category:</label>
-      <select id="categorySelect" class="form-select">
-        <option value="">-- Choose a Category --</option>
-        <option value="hospitals">Hospitals</option>
-        <option value="industrial">Industrial / Commercial</option>
-        <option value="educational">Educational</option>
-        <option value="hospitality">Hospitality</option>
-        <option value="government">Government/Institutional</option>
-      </select>
+  <div class="page-gradient"></div>
+  <nav class="navbar navbar-expand-lg navbar-light py-3">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#">P3 Prospecting</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#pipeline">Pipeline</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sources">Signals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#scoring">Scoring</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rag">RAG</a></li>
+        </ul>
+        <a class="btn btn-primary ms-lg-3" href="#contact">Request a Demo</a>
+      </div>
     </div>
+  </nav>
 
-    <!-- Container for Dynamic Table -->
-    <div id="tableContainer"></div>
-  </div>
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="pill">Connecticut • Continuous Pipeline</span>
+          <h1 class="display-4 fw-bold mt-4">Automated P3 Prospecting System</h1>
+          <p class="lead mt-3">
+            Identify large abandoned or underused properties with a 24/7, multi-source intelligence engine. We
+            fuse news, real estate, planning data, utilities proxies, and imagery to surface high-confidence
+            P3 candidate sites—then rank them in a live dashboard with AI answers.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <button class="btn btn-primary" type="button">See the Live Dashboard</button>
+            <button class="btn btn-outline-light" type="button">Download Overview</button>
+          </div>
+          <div class="hero-metrics mt-5">
+            <div>
+              <p class="metric-value">120+</p>
+              <p class="metric-label">Signals tracked per site</p>
+            </div>
+            <div>
+              <p class="metric-value">Daily</p>
+              <p class="metric-label">Score refresh cadence</p>
+            </div>
+            <div>
+              <p class="metric-value">RAG</p>
+              <p class="metric-label">Q&amp;A with citations</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-panel">
+            <div class="panel-header">
+              <p class="mb-1 text-uppercase">Live Lead Snapshot</p>
+              <h5 class="fw-semibold">Top Opportunity: Former Industrial Campus</h5>
+            </div>
+            <div class="panel-body">
+              <div class="panel-row">
+                <div>
+                  <p class="panel-label">Abandonment Score</p>
+                  <p class="panel-value">0.86</p>
+                </div>
+                <div>
+                  <p class="panel-label">Evidence</p>
+                  <p class="panel-value">7 signals</p>
+                </div>
+              </div>
+              <div class="panel-list">
+                <span>• 3 local closure articles (last 30 days)</span>
+                <span>• 65% drop in night light intensity</span>
+                <span>• 210+ days on market</span>
+              </div>
+              <button class="btn btn-outline-primary w-100 mt-3" type="button">View Site Report</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-  <!-- Bootstrap JS Bundle -->
+  <main>
+    <section id="pipeline" class="section-space">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pipeline Overview</h2>
+          <p>Designed for continuous discovery of new P3 leads, not just monitoring known lists.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card">
+              <h5>1. Ingest</h5>
+              <p>Scrape news, listings, planning docs, and economic notices from CT sources.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card">
+              <h5>2. Geocode</h5>
+              <p>Normalize addresses and join to parcels and building footprints in PostGIS.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card">
+              <h5>3. Enrich</h5>
+              <p>Append imagery, utilities proxies, and web activity signals.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card">
+              <h5>4. Score</h5>
+              <p>ML or anomaly models rank properties by abandonment likelihood.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card">
+              <h5>5. Alert</h5>
+              <p>Weekly digests highlight the highest-confidence opportunities.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card">
+              <h5>6. Answer</h5>
+              <p>RAG chatbot explains “why this lead?” with citations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="section-space">
+      <div class="container">
+        <div class="section-header">
+          <h2>Data Sources &amp; Signal Families</h2>
+          <p>Filter the signal stack that powers the system.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter data sources">
+          <button class="btn btn-outline-light active" data-filter="all" type="button">All</button>
+          <button class="btn btn-outline-light" data-filter="news" type="button">News &amp; Media</button>
+          <button class="btn btn-outline-light" data-filter="real-estate" type="button">Real Estate</button>
+          <button class="btn btn-outline-light" data-filter="planning" type="button">Planning &amp; Zoning</button>
+          <button class="btn btn-outline-light" data-filter="economic" type="button">Economic Signals</button>
+          <button class="btn btn-outline-light" data-filter="utilities" type="button">Utilities &amp; Imagery</button>
+          <button class="btn btn-outline-light" data-filter="online" type="button">Online Activity</button>
+        </div>
+        <div id="sourceGrid" class="row g-4 mt-2"></div>
+      </div>
+    </section>
+
+    <section id="scoring" class="section-space">
+      <div class="container">
+        <div class="section-header">
+          <h2>Signal Fusion &amp; Scoring</h2>
+          <p>Each lead combines quantitative signals into a unified probability score.</p>
+        </div>
+        <div class="table-responsive score-table">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Signal Family</th>
+                <th>Example Feature</th>
+                <th>Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody id="signalTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="rag" class="section-space">
+      <div class="container">
+        <div class="section-header">
+          <h2>RAG-Enabled Q&amp;A Layer</h2>
+          <p>Lead intelligence is searchable and chat-ready with citations.</p>
+        </div>
+        <div class="rag-grid">
+          <div class="rag-card">
+            <h5>Vector Index</h5>
+            <p>Lead narratives and evidence snippets are embedded into a vector store.</p>
+          </div>
+          <div class="rag-card">
+            <h5>Retrieval Flow</h5>
+            <p>User questions retrieve relevant leads, then the LLM synthesizes a response.</p>
+          </div>
+          <div class="rag-card">
+            <h5>Traceability</h5>
+            <p>Every answer includes citations to signals and timestamps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space">
+      <div class="container">
+        <div class="cta-panel" id="contact">
+          <div>
+            <h3>Ready to explore Connecticut’s next P3 opportunity?</h3>
+            <p>We’ll tailor data feeds, scoring thresholds, and reporting to your pipeline.</p>
+          </div>
+          <button class="btn btn-light" type="button">Schedule a Strategy Call</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <p class="mb-0">Automated P3 Prospecting System — Connecticut</p>
+        <p class="mb-0">Built for Windows-native operations and scalable to new regions.</p>
+      </div>
+    </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Custom Script -->
   <script src="js/script.js"></script>
 </body>
 </html>
